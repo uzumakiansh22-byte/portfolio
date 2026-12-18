@@ -31,13 +31,33 @@ const navItems = [
 
 const Motion = motion
 
-const skills = [
-  'Python', 'JavaScript', 'C', 'HTML', 'CSS', 'FastAPI', 'Node.js',
-  'Express.js', 'React.js', 'REST APIs', 'LLM Integration',
-  'Prompt Engineering', 'AI API Integration', 'Backend Development',
-  'Chrome Extension Development', 'Git', 'GitHub', 'OpenRouter API',
-  'Groq API', 'Gemini API', 'VS Code',
+const skillGroups = [
+  {
+    label: 'PROGRAMMING LANGUAGES',
+    skills: ['Python', 'JavaScript', 'C', 'HTML', 'CSS'],
+  },
+  {
+    label: 'MACHINE LEARNING',
+    skills: [
+      'Machine Learning Fundamentals', 'Supervised Learning', 'Classification',
+      'Predictive Modelling', 'Model Evaluation', 'Data Preprocessing',
+    ],
+  },
+  {
+    label: 'FRAMEWORKS AND BACKEND',
+    skills: ['FastAPI', 'Node.js', 'Express.js', 'React.js', 'REST APIs'],
+  },
+  {
+    label: 'AI AND DEVELOPMENT',
+    skills: ['LLM Integration', 'Prompt Engineering', 'AI API Integration', 'Chrome Extension Development'],
+  },
+  {
+    label: 'TOOLS AND PLATFORMS',
+    skills: ['Git', 'GitHub', 'VS Code', 'OpenRouter API', 'Gemini API', 'Groq API'],
+  },
 ]
+
+const skills = skillGroups.flatMap(({ skills: groupSkills }) => groupSkills)
 
 const skillDetails = {
   Python: {
@@ -124,6 +144,30 @@ const skillDetails = {
     summary: 'Development editor used for writing, testing, and managing code.',
     usedIn: 'Portfolio and project development.',
   },
+  'Machine Learning Fundamentals': {
+    summary: 'Core concepts for building and understanding practical machine learning systems.',
+    usedIn: 'Machine Learning Predictive Systems internship projects.',
+  },
+  'Supervised Learning': {
+    summary: 'Learning from labelled examples to make predictions or classifications.',
+    usedIn: 'Customer churn, student placement, and fake job detection projects.',
+  },
+  Classification: {
+    summary: 'Predicting categories from structured and real-world datasets.',
+    usedIn: 'All three Machine Learning Predictive Systems projects.',
+  },
+  'Predictive Modelling': {
+    summary: 'Building models that use available data to estimate likely outcomes.',
+    usedIn: 'Customer churn and student placement prediction.',
+  },
+  'Model Evaluation': {
+    summary: 'Assessing model behaviour and interpreting results after training.',
+    usedIn: 'Evaluation and confusion matrix analysis across ML projects.',
+  },
+  'Data Preprocessing': {
+    summary: 'Preparing datasets for analysis and machine learning workflows.',
+    usedIn: 'The predictive modelling and classification project work.',
+  },
 }
 
 const strengths = [
@@ -140,29 +184,49 @@ const interests = [
 const projects = [
   {
     number: '01',
-    title: 'CodeMentor AI',
-    type: 'AI DEV PLATFORM',
+    title: 'Machine Learning Predictive Systems',
+    type: 'MAJOR PROJECT / MACHINE LEARNING',
     description:
-      'An intelligent code review and interview preparation platform. It analyzes code, explains logic, detects bugs, suggests optimizations, generates interview questions, and provides AI chatbot support.',
-    tech: ['Python', 'FastAPI', 'React', 'OpenRouter', 'Groq', 'Gemini'],
+      'Three classification-based machine learning projects covering customer churn prediction, student placement prediction, and fake job posting detection. Includes data preprocessing, exploratory analysis, model training, evaluation, and confusion matrix analysis.',
+    tech: ['Python', 'Classification', 'Predictive Modelling', 'Model Evaluation'],
     icon: HiOutlineCodeBracket,
-    repository: 'https://github.com/uzumakiansh22-byte/code-mentor-ai',
+    repository: 'https://github.com/uzumakiansh22-byte/ml-prediction-systems',
   },
   {
     number: '02',
-    title: 'TrustLens Pro',
-    type: 'AI BROWSER EXTENSION',
+    title: 'ClearSight',
+    type: 'MAJOR PROJECT / ASSISTIVE TECHNOLOGY',
     description:
-      'A Chrome Extension for detecting misinformation, deepfakes, and manipulated digital content through LLM-based forensic analysis and streamlined browser extension workflows.',
+      'A smart assistive glasses prototype by Team NexSight for supporting visually impaired individuals through multidirectional obstacle detection, an offline navigation concept, and haptic and voice feedback.',
+    tech: ['ESP32', 'Sensors', 'Obstacle Detection', 'Voice Feedback'],
+    icon: HiOutlineCpuChip,
+    repository: 'https://github.com/uzumakiansh22-byte/Clear_Sight',
+  },
+  {
+    number: '03',
+    title: 'TrustLens Pro',
+    type: 'MINOR PROJECT / AI BROWSER EXTENSION',
+    description:
+      'A Chrome extension designed to identify potentially manipulated, AI-generated, and misleading digital content through AI analysis workflows, browser extension architecture, and backend API integration.',
     tech: ['Chrome Extension', 'JavaScript', 'Backend APIs', 'AI Integration'],
     icon: HiOutlineSparkles,
     repository: 'https://github.com/uzumakiansh22-byte/trustlens-chrome_extension',
+  },
+  {
+    number: '04',
+    title: 'CodeMentor AI',
+    type: 'MINOR PROJECT / AI DEV PLATFORM',
+    description:
+      'An AI-powered coding assistant for code explanations, bug detection, code optimization, interview preparation, and chatbot assistance. The backend uses Python and FastAPI with external LLM provider integration.',
+    tech: ['Python', 'FastAPI', 'REST APIs', 'LLM Integration'],
+    icon: HiOutlineCodeBracket,
+    repository: 'https://github.com/uzumakiansh22-byte/code-mentor-ai',
   },
 ]
 
 const certifications = [
   ['Kaggle Certification', 'Introduction to Machine Learning', 'https://www.kaggle.com/learn/certification/anshtiwari22/intro-to-machine-learning'],
-  ['LetsUpgrade', 'Node.js Bootcamp', 'https://verify.letsupgrade.in/certificate/LUENJSFEB126163'],
+  ['Cisco Networking Academy', 'Python Essentials 2', 'https://www.netacad.com/certificates/?issuanceId=1e1f4136-2711-4a7d-94bd-e4999decf60d'],
   ['HP Certified', 'Critical Thinking in the AI Era', 'https://www.life-global.org/certificate/ad938090-829b-49eb-98ac-9fb3bfc4b127'],
   ['Cisco', 'Python Essentials 1', 'https://www.netacad.com/certificates/?issuanceId=17b2117b-c712-4343-9057-9c780b629be6'],
 ]
@@ -262,10 +326,10 @@ function App() {
           >
             <span className="eyebrow"><i /> HELLO, WORLD. I'M</span>
             <h1>ANSH<br /><span>TIWARI</span></h1>
-            <div className="role-line"><span>01</span><p>Computer Science Engineering Student<br /><b>AI/ML Enthusiast</b> & Full-Stack Developer</p></div>
+            <div className="role-line"><span>01</span><p>Computer Science Engineering Student<br /><b>AI/ML Developer</b> | Product Builder</p></div>
             <p className="hero-summary">
-              I build practical AI-powered systems that solve real-world problems,
-              from intelligent developer tools to robust backend experiences.
+              I build practical machine learning systems and AI-powered applications,
+              turning predictive models, APIs, and product ideas into useful experiences.
             </p>
             <div className="hero-actions">
               <a className="primary-btn" href="#projects">Explore projects <HiOutlineArrowUpRight /></a>
@@ -286,13 +350,13 @@ function App() {
               <span className="card-corner">PROFILE.SYS</span>
               <p>
                 Computer Science Engineering student at Dr. A.P.J. Abdul Kalam Technical
-                University with strong interests in Artificial Intelligence, Backend
-                Development, and Full-Stack Web Development.
+                University with hands-on experience in Python, machine learning fundamentals,
+                predictive modelling, and AI-powered application development.
               </p>
               <p>
-                Passionate about building practical AI-powered systems that solve real-world
-                problems. Experienced in developing AI-integrated applications, REST APIs,
-                browser extensions, and developer tools.
+                I build practical classification systems and AI-integrated products, with
+                additional experience in backend development, REST APIs, browser extensions,
+                and external AI API integration.
               </p>
               <div className="about-stat-row">
                 <div><b>02+</b><span>AI PROJECTS</span></div>
@@ -310,16 +374,23 @@ function App() {
         <section className="skills section-wrap" id="skills">
           <SectionTitle eyebrow="03 / CAPABILITIES" title="A toolkit for the next build." description="Technologies and disciplines I use to turn ideas into working products." />
           <Motion.div className="glass-card skill-cloud" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            {skills.map((skill, index) => (
-              <button
-                type="button"
-                key={skill}
-                className={`${index < 6 ? 'featured ' : ''}${selectedSkill === skill ? 'active' : ''}`}
-                aria-pressed={selectedSkill === skill}
-                onClick={() => setSelectedSkill(selectedSkill === skill ? null : skill)}
-              >
-                {skill}
-              </button>
+            {skillGroups.map(({ label, skills: groupSkills }) => (
+              <div className="skill-group" key={label}>
+                <span className="card-kicker">{label}</span>
+                <div className="skill-group-items">
+                  {groupSkills.map((skill) => (
+                    <button
+                      type="button"
+                      key={skill}
+                      className={`${skills.indexOf(skill) < 6 ? 'featured ' : ''}${selectedSkill === skill ? 'active' : ''}`}
+                      aria-pressed={selectedSkill === skill}
+                      onClick={() => setSelectedSkill(selectedSkill === skill ? null : skill)}
+                    >
+                      {skill}
+                    </button>
+                  ))}
+                </div>
+              </div>
             ))}
           </Motion.div>
           {selectedSkill && (
@@ -358,7 +429,7 @@ function App() {
                 <p>{description}</p>
                 <div className="tech-list">{tech.map((item) => <span key={item}>{item}</span>)}</div>
                 <div className="project-foot">
-                  <span>CONCEPT / DEVELOPMENT</span>
+                  <span>{type.startsWith('MAJOR') ? 'MAJOR PROJECT' : 'MINOR PROJECT'}</span>
                   <a href={repository} target="_blank" rel="noopener noreferrer">View Repository <FaGithub /></a>
                 </div>
               </Motion.article>
@@ -388,6 +459,28 @@ function App() {
                 <h3>School Education</h3>
                 <a className="institution-link" href="https://newrsj.in/Chhatnag/" target="_blank" rel="noopener noreferrer">
                   New R. S. J. Public School <HiOutlineArrowUpRight />
+                </a>
+              </div>
+              <div className="timeline-item">
+                <i />
+                <small>SEPTEMBER 2026</small>
+                <h3>Artificial Intelligence and Machine Learning Intern</h3>
+                <a className="institution-link" href="https://lnkd.in/p/d6uamhUJ" target="_blank" rel="noopener noreferrer">
+                  3Skill Training — 2 months, completed September 2026 <HiOutlineArrowUpRight />
+                </a>
+                <a className="affiliation-link" href="https://lnkd.in/p/d6uamhUJ" target="_blank" rel="noopener noreferrer">
+                  Internship post on LinkedIn <HiOutlineArrowUpRight />
+                </a>
+              </div>
+              <div className="timeline-item">
+                <i />
+                <small>ACHIEVEMENT</small>
+                <h3>4th Place — Sankalp Ideathon, NIT Delhi</h3>
+                <a className="institution-link" href="https://lnkd.in/p/dDt8aY6g" target="_blank" rel="noopener noreferrer">
+                  Team NexSight — ClearSight assistive technology concept <HiOutlineArrowUpRight />
+                </a>
+                <a className="affiliation-link" href="https://lnkd.in/p/dDt8aY6g" target="_blank" rel="noopener noreferrer">
+                  Achievement post on LinkedIn <HiOutlineArrowUpRight />
                 </a>
               </div>
             </Motion.article>

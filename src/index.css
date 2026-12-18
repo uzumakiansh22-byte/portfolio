@@ -115,6 +115,9 @@ h2 { margin: 15px 0 10px; color: #e9ffff; font: 700 clamp(37px, 5vw, 64px)/1.05 
 
 .skills { padding-top: 55px; }
 .skill-cloud { display: flex; flex-wrap: wrap; gap: 10px; padding: 28px; }
+.skill-group { flex: 1 1 100%; }
+.skill-group .card-kicker { margin-bottom: 10px; }
+.skill-group-items { display: flex; flex-wrap: wrap; gap: 10px; }
 .skill-cloud button, .tech-list span { border: 1px solid rgba(110,205,202,.19); color: #92b3b4; background: rgba(83,181,178,.04); font: 500 11px var(--heading); letter-spacing: .5px; padding: 10px 13px; transition: .22s ease; }
 .skill-cloud button { cursor: pointer; }
 .skill-cloud button:hover, .skill-cloud .featured { color: var(--cyan); border-color: rgba(64,245,229,.39); background: rgba(64,245,229,.07); box-shadow: 0 0 15px rgba(64,245,229,.06); }
